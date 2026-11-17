@@ -1,0 +1,96 @@
+{% load i18n %}
+{% comment %}
+   I risultati di una scansione completata, in ordine di importanza:
+   segnalazioni, host con i loro servizi, confronto con la precedente, dati
+   tecnici (chiusi). Incluso dal Riepilogo e dalla pagina della scansione, così
+   le due pagine si leggono allo stesso modo. Dati da scans/pagina.py.
+{% endcomment %}
+
+<h3>{% trans "Segnalazioni" %}</h3>
+{% if findings is None %}
+  <div class="alert alert-warning">{% trans "Segnalazioni non disponibili: la API non ha risposto." %}</div>
+{% elif not findings %}
+  <div class="alert alert-success">{% trans "Nessuna segnalazione: servizi e regole del firewall sono coerenti." %}</div>
+{% else %}
+  <p>
+    {% for c in counts %}
+      <span class="label label-{{ c.css }}" style="font-size: 100%; margin-right: .5em;">{{ c.label }}: {{ c.value }}</span>
+    {% endfor %}
+  </p>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>{% trans "Gravità" %}</th>
+        <th>{% trans "Problema" %}</th>
+        <th>{% trans "Dove" %}</th>
+        <th>{% trans "Spiegazione" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in findings %}
+      <tr>
+        <td><span class="label label-{{ f.severity_css }}">{{ f.severity_it }}</span></td>
+        <td>{{ f.type_it }}</td>
+        <td style="white-space: nowrap;">{{ f.ip_address|default:"—" }}{% if f.port_number %} · {{ f.port_number }}/{{ f.protocol }}{% endif %}</td>
+        <td>{{ f.message }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h3>{% trans "Host e servizi" %}</h3>
+<form method="get" class="form-inline" style="margin-bottom: 1em;">
+  <input type="text" name="name" value="{{ cerca }}" class="form-control"
+         placeholder="{% trans 'Cerca un servizio, es. ssh' %}">
+  <button type="submit" class="btn btn-default">{% trans "Cerca" %}</button>
+  {% if cerca %}<a href="?" class="btn btn-link">{% trans "Mostra tutti" %}</a>{% endif %}
+</form>
+{% if hosts is None %}
+  <div class="alert alert-warning">{% trans "Host non disponibili: la API non ha risposto." %}</div>
+{% elif not hosts %}
+  <p>{% if cerca %}{% blocktrans %}Nessun host con un servizio «{{ cerca }}».{% endblocktrans %}{% else %}{% trans "Nessun host trovato." %}{% endif %}</p>
+{% else %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>{% trans "Indirizzo" %}</th>
+        <th>{% trans "VM" %}</th>
+        <th>{% trans "Stato" %}</th>
+        <th>{% trans "Servizi in ascolto" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in hosts %}
+      <tr>
+        <td>{{ h.ip_address }}</td>
+        <td>{{ h.server_name|default:"—" }}</td>
+        <td><span class="label label-{{ h.classification_css }}">{{ h.classification_it }}</span></td>
+        <td>
+          {% for s in h.services %}
+            <code>{{ s.text }}</code>{% if s.esterno %} <small class="text-muted">{% trans "da fuori, tramite floating IP" %}</small>{% endif %}<br>
+          {% empty %}<span class="text-muted">—</span>{% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<h3>{% trans "Rispetto alla scansione precedente" %}</h3>
+{% if diff is None %}
+  <p class="text-muted">{% trans "Confronto non disponibile." %}</p>
+{% elif diff.prima %}
+  <p class="text-muted">{% trans "È la prima scansione di questo progetto: non c'è niente con cui confrontarla." %}</p>
+{% elif not diff.ha_novita %}
+  <p>{% trans "Nessun cambiamento: stessi host e stessi servizi." %}</p>
+{% else %}
+  <ul>
+    {% for ip in diff.hosts_appeared %}<li><span class="label label-warning">{% trans "nuovo host" %}</span> {{ ip }}</li>{% endfor %}
+    {% for ip in diff.hosts_disappeared %}<li><span class="label label-default">{% trans "host sparito" %}</span> {{ ip }}</li>{% endfor %}
+    {% for s in diff.services_appeared %}<li><span class="label label-warning">{% trans "nuovo servizio" %}</span> {{ s.ip }} · {{ s.port }}/{{ s.protocol }} {{ s.name|default:"" }}</li>{% endfor %}
+    {% for s in diff.services_disappeared %}<li><span class="label label-default">{% trans "servizio sparito" %}</span> {{ s.ip }} · {{ s.port }}/{{ s.protocol }} {{ s.name|default:"" }}</li>{% endfor %}
+  </ul>
+{% endif %}
+
+{% include "recon/scans/_dati_tecnici.html" %}
