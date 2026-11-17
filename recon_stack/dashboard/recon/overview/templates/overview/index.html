@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Riepilogo" %}{% endblock %}
+
+{% block page_header %}
+  {% include "horizon/common/_page_header.html" with title=_("Riepilogo") %}
+{% endblock %}
+
+{% block main %}
+  {% comment %}
+     La pagina d'atterraggio: i risultati dell'ultima scansione completata (la
+     stessa parte della pagina di una scansione). Le scansioni si avviano dal
+     pannello Scansioni.
+  {% endcomment %}
+
+  {% if error %}
+    <div class="alert alert-warning">{% trans "Impossibile leggere i dati dalla API. Riprova più tardi." %}</div>
+  {% endif %}
+
+  {% if in_corso %}
+    <div class="alert alert-info">
+      <span class="fa fa-spinner fa-spin"></span>
+      {% blocktrans with p=in_corso.project_name %}Scansione di {{ p }} in corso{% endblocktrans %}{% if in_corso.phase_text %}: {{ in_corso.phase_text }}{% endif %}.
+      <a href="{% url 'horizon:recon:scans:detail' in_corso.id %}">{% trans "Segui l'avanzamento" %}</a>
+    </div>
+  {% elif fallita %}
+    <div class="alert alert-danger">
+      {% blocktrans with p=fallita.project_name %}L'ultima scansione di {{ p }} non è riuscita.{% endblocktrans %}
+      <a href="{% url 'horizon:recon:scans:detail' fallita.id %}">{% trans "Vedi il motivo" %}</a>
+    </div>
+  {% endif %}
+
+  {% if pagina.scan %}
+    {% with scan=pagina.scan counts=pagina.counts findings=pagina.findings hosts=pagina.hosts diff=pagina.diff cerca=pagina.cerca %}
+      <p class="lead">
+        {% blocktrans with p=scan.project_name d=scan.finished_h %}Ultima scansione completata: <strong>{{ p }}</strong>, il {{ d }}.{% endblocktrans %}
+      </p>
+      {% include "recon/scans/_risultato.html" %}
+    {% endwith %}
+  {% elif not error %}
+    <div class="jumbotron" style="padding: 2em;">
+      <h3>{% trans "Nessuna scansione completata" %}</h3>
+      <p>{% trans "Avvia la prima scansione dal pannello Scansioni: Recon-Stack scopre host e servizi nelle reti del progetto e segnala cosa non torna con il firewall." %}</p>
+    </div>
+  {% endif %}
+{% endblock %}

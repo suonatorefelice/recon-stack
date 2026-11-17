@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Scansione" %}{% endblock %}
+
+{% block page_header %}
+  {% if scan %}
+    {% blocktrans asvar titolo with p=scan.project_name %}Scansione di {{ p }}{% endblocktrans %}
+    {% include "horizon/common/_page_header.html" with title=titolo %}
+  {% else %}
+    {% include "horizon/common/_page_header.html" with title=_("Scansione") %}
+  {% endif %}
+{% endblock %}
+
+{% block main %}
+  {% if not scan %}
+    <div class="alert alert-warning">{% trans "Scansione non trovata, o la API non ha risposto." %}</div>
+    <a href="{% url 'horizon:recon:scans:index' %}" class="btn btn-default">{% trans "Torna alle scansioni" %}</a>
+  {% else %}
+    <p>
+      <span class="label label-{{ scan.status_css }}">{{ scan.status_it }}</span>
+      {% trans "avviata il" %} {{ scan.created_h }}{% if scan.finished_h != "—" %} · {% trans "conclusa il" %} {{ scan.finished_h }}{% endif %}
+    </p>
+
+    {% if scan.in_corso %}
+      <div class="alert alert-info">
+        <span class="fa fa-spinner fa-spin"></span>
+        <strong>{% trans "Scansione in corso" %}</strong>{% if scan.phase_text %}: {{ scan.phase_text }}{% endif %}.
+        {% trans "Di solito dura circa un minuto: la pagina si aggiorna da sola e mostra i risultati appena è finita." %}
+      </div>
+      {% include "recon/scans/_dati_tecnici.html" %}
+      {% comment %}
+         Ricarichiamo la pagina ogni pochi secondi finché la scansione è in
+         corso; quando lo stato diventa finale questo blocco non c'è più.
+      {% endcomment %}
+      <script>setTimeout(function () { window.location.reload(); }, 4000);</script>
+    {% elif scan.status == "FAILED" %}
+      <div class="alert alert-danger">
+        <strong>{% trans "La scansione non è riuscita." %}</strong>
+        {{ scan.fault|default:"" }}
+      </div>
+      {% include "recon/scans/_dati_tecnici.html" %}
+    {% else %}
+      {% include "recon/scans/_risultato.html" %}
+    {% endif %}
+  {% endif %}
+{% endblock %}
