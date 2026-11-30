@@ -134,6 +134,12 @@ $ sudo systemctl status devstack@recon-api
 $ openstack catalog list        # compare il servizio recon-stack, tipo recon
 ```
 
+Con il `local.conf` di esempio il log dell'installazione è in
+`/opt/stack/logs/stack.sh.log`; il riassunto per fasi
+(`stack.sh.log.summary`) contiene le righe *Installazione*, *Configurazione* e
+*Avvio di Recon-Stack* e, con Horizon attivo, *Installazione del plugin Horizon
+di Recon-Stack*.
+
 ### La demo
 
 La demo guidata (preparazione del nodo, creazione del progetto `recon-demo`,

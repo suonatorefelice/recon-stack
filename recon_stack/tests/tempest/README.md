@@ -15,19 +15,22 @@ e si eseguono con `tox -e py3`.
    bash demo/setup_demo.sh
    ```
 
-2. Fai in modo che tempest veda il plugin. In un DevStack con tempest installato
-   il pacchetto `recon_stack` è già nell'ambiente, quindi tempest scopre il
-   plugin da solo (entry point `tempest.test_plugins` in `setup.cfg`). Verifica:
+2. Usa il tempest dell'ambiente Python di DevStack, `/opt/stack/data/venv`:
+   lì il plugin ha installato `recon_stack`, quindi tempest lo scopre da solo
+   (entry point `tempest.test_plugins` in `setup.cfg`). Il comando `tempest`
+   non è nel PATH dell'utente `stack`, e il tempest in
+   `/opt/stack/tempest/.tox/tempest` è un ambiente separato che non vede il
+   plugin: serve il percorso completo. Verifica:
 
    ```
    cd /opt/stack/tempest
-   tempest list-plugins        # deve comparire "recon_tests"
+   /opt/stack/data/venv/bin/tempest list-plugins   # deve comparire "recon_tests"
    ```
 
 3. Esegui i test di Recon-Stack:
 
    ```
-   tempest run --regex recon_stack.tests.tempest
+   /opt/stack/data/venv/bin/tempest run --regex recon_stack.tests.tempest
    ```
 
 ## Opzioni

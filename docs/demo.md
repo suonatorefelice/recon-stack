@@ -13,7 +13,7 @@ le scansioni girano **solo** su questo progetto.
 | Cosa | Valore |
 | --- | --- |
 | Dashboard (Horizon) | **http://192.168.97.128/dashboard** |
-| Login | utente `admin`, password `ADMIN_PASSWORD` del `local.conf` (nel laboratorio `admin`), dominio `Default` |
+| Login | utente `admin`, password `ADMIN_PASSWORD` del `local.conf` (nel laboratorio `secret`), dominio `Default` |
 | VM di laboratorio (SSH) | `ssh -i ~/.ssh/vm_lab suqalo@192.168.97.128` |
 
 La dashboard "Recon-Stack" è **solo per admin**.
@@ -75,8 +75,8 @@ floating IP (`172.24.4.x`).
 
 ### 1. Entra nella dashboard
 
-Apri **http://192.168.97.128/dashboard**, accedi come `admin` / `admin`
-(dominio `Default`). Nella barra laterale compare la dashboard **«Recon-Stack»**
+Apri **http://192.168.97.128/dashboard**, accedi come `admin` con la password
+`ADMIN_PASSWORD` del `local.conf` (nel laboratorio `secret`, dominio `Default`). Nella barra laterale compare la dashboard **«Recon-Stack»**
 con due voci: **Riepilogo** (la pagina iniziale, con i risultati dell'ultima
 scansione) e **Scansioni** (lo storico).
 

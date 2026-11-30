@@ -12,6 +12,14 @@ DATABASE_PASSWORD=$ADMIN_PASSWORD
 RABBIT_PASSWORD=$ADMIN_PASSWORD
 SERVICE_PASSWORD=$ADMIN_PASSWORD
 
+# Salva il log completo di stack.sh in $DEST/logs (di solito /opt/stack/logs):
+# un file per esecuzione, con data e ora nel nome, più i collegamenti
+# stack.sh.log all'ultimo log e stack.sh.log.summary al suo riassunto per fasi.
+# Senza LOGFILE l'output resta solo sul terminale. LOG_COLOR=False evita i
+# codici colore nel file, così si legge con un editor qualsiasi.
+LOGFILE=$DEST/logs/stack.sh.log
+LOG_COLOR=False
+
 # Il plugin di questo progetto.
 enable_plugin recon-stack https://github.com/suonatorefelice/recon-stack main
 
