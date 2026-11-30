@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{# Pagina intera per l'accesso diretto a /dashboard/recon/scans/start/. Il caso
+{% comment %}
+   Pagina intera per l'accesso diretto a /dashboard/recon/scans/start/. Il caso
    normale (clic sul pulsante) è un modale AJAX che Horizon carica da
-   _start.html; qui ci limitiamo a includerlo dentro una pagina completa. #}
+   _start.html; qui ci limitiamo a includerlo dentro una pagina completa.
+{% endcomment %}
 {% block title %}{% trans "Avvia una scansione" %}{% endblock %}
 
 {% block page_header %}

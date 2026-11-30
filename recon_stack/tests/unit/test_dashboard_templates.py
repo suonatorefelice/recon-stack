@@ -37,6 +37,22 @@ def test_ogni_template_sta_dove_lo_cerca_horizon():
         assert expected.is_file(), f"manca {expected.relative_to(DASHBOARD_DIR)}"
 
 
+MULTILINE_COMMENT = re.compile(r"\{#((?:(?!#\}).)*?\n.*?)#\}", re.S)
+
+
+def test_nessun_commento_breve_su_piu_righe():
+    # In Django {# ... #} è un commento solo se sta su una riga: se va a capo
+    # non viene riconosciuto e il testo finisce nella pagina, visibile a tutti.
+    # Per i commenti lunghi si usa {% comment %} ... {% endcomment %}.
+    for template in sorted(DASHBOARD_DIR.rglob("*.html")):
+        text = template.read_text()
+        for match in MULTILINE_COMMENT.finditer(text):
+            line = text[:match.start()].count("\n") + 1
+            raise AssertionError(
+                f"{template.relative_to(DASHBOARD_DIR)}:{line}: commento "
+                "{# #} su più righe, usare {% comment %}")
+
+
 def _modal_template_names():
     """(cartella pannello, template_name) delle sole viste ModalFormView."""
     for views in sorted(DASHBOARD_DIR.glob("*/views.py")):

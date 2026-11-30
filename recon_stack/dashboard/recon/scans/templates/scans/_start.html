@@ -1,10 +1,12 @@
 {% extends "horizon/common/_modal_form.html" %}
 {% load i18n %}
 
-{# Contenuto del modale "Avvia una scansione". Horizon lo carica via AJAX col
+{% comment %}
+   Contenuto del modale "Avvia una scansione". Horizon lo carica via AJAX col
    nome col prefisso underscore (recon/scans/_start.html): è il file che vede
    davvero l'utente quando clicca il pulsante. La pagina intera start.html, per
-   l'accesso diretto all'URL, lo include. #}
+   l'accesso diretto all'URL, lo include.
+{% endcomment %}
 {% block modal-body-right %}
   <h3>{% trans "Avvia una scansione" %}</h3>
   <p>{% trans "Scegli il progetto e premi «Avvia». La scansione dura circa un minuto: si apre la sua pagina, che mostra l'avanzamento e poi i risultati." %}</p>
