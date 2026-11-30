@@ -8,7 +8,7 @@
   <img alt="OpenStack: nuovo servizio" src="https://img.shields.io/badge/OpenStack-nuovo%20servizio-ED1944?logo=openstack&logoColor=white">
   <img alt="DevStack: plugin" src="https://img.shields.io/badge/DevStack-plugin-ED1944?logo=openstack&logoColor=white">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Test unitari: 184" src="https://img.shields.io/badge/test%20unitari-184-22c55e">
+  <img alt="Test unitari: 185" src="https://img.shields.io/badge/test%20unitari-185-22c55e">
   <br>
   <img alt="Integra: Keystone, Nova, Neutron, Horizon" src="https://img.shields.io/badge/integra-Keystone%20%C2%B7%20Nova%20%C2%B7%20Neutron%20%C2%B7%20Horizon-0f766e">
   <img alt="Interfacce: REST API, Horizon" src="https://img.shields.io/badge/interfacce-REST%20API%20%C2%B7%20Horizon-334155">
