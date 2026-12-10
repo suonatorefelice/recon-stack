@@ -20,7 +20,7 @@ def _host_key(host):
 
 
 def snapshot(hosts, services):
-    """Riduce host e servizi a una forma comoda al confronto, indicizzata per
+    """Riduce host e servizi a una forma comoda al confronto, indicizzata (dizionario) per
     (rete, IP): { (network_id, ip): {"ip": ...,
     "services": {(porta, protocollo, nome)}} }. "ip" resta leggibile per i messaggi."""
     key_by_host_id = {h.id: _host_key(h) for h in hosts}
@@ -44,7 +44,7 @@ def _sorted_service_keys(keys):
 
 
 def diff_snapshots(previous, current):
-    """Confronta due snapshot: cosa è comparso e cosa è sparito."""
+    """Confronta due snapshot: cosa è comparso e cosa è sparito. Diff tra insiemi"""
     prev_keys = set(previous)
     cur_keys = set(current)
 

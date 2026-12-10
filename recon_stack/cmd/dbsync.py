@@ -12,7 +12,7 @@ from recon_stack.db import api
 
 LOG = logging.getLogger(__name__)
 
-
+# Crea le tabelle
 def main(argv=None):
     conf.load(sys.argv[1:] if argv is None else argv)
     api.create_all()

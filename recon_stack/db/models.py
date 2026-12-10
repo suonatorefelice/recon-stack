@@ -55,7 +55,7 @@ VIEW_EXTERNAL = "external"  # sui floating IP
 # l'esposizione guarda solo le regole in ingresso.
 DIRECTION_INGRESS = "ingress"
 
-
+# Descriviamo le 4 tabelle come classi Python;
 class Scan(Base):
     """Una scansione di un progetto; è anche la riga di log (ogni scansione
     avviata produce una riga: chi ha chiesto cosa, quando, su che perimetro)."""

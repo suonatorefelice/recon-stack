@@ -173,7 +173,6 @@ def get_scan_exposure(scan_id):
 @bp.post("/scans")
 def create_scan():
     """Richiede una nuova scansione manuale (corpo JSON con project_id).
-
     Il ruolo admin lo controlla l'hook _authorize; frequenza e log sono in
     request_scan (in fondo a questo file). In caso di accettazione avvia la
     scansione in un thread (scanner/runner.py) e risponde 202 con la scansione

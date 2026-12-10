@@ -110,10 +110,8 @@ def _finding(finding_type, severity, message, ip_address=None,
 
 def build_findings(hosts, services, inventory):
     """Calcola le segnalazioni di una scansione da host, servizi e inventario.
-
     inventory è un dizionario con le liste "ports", "floating_ips" e
     "security_group_rules" (namedtuple di scanner/inventory.py).
-
     Restituisce una lista di dizionari pronti per db.save_findings (manca solo
     lo scan_id, aggiunto da chi chiama).
     """
@@ -267,7 +265,6 @@ def _host_findings(host, internal_services, sg_ids, rules_by_sg,
 def _external_findings(hosts, internal_by_host, external_by_host, floating_ips,
                        ports=()):
     """Segnalazioni dalla vista esterna (floating IP).
-
     Un floating IP indica l'IP fisso ma non la rete: la ricaviamo dalla porta
     Neutron a cui è associato, così l'host giusto è identificato per (rete, IP).
     """
